@@ -18,9 +18,9 @@ import {
   listMonthlyMovement,
   rateOf,
   summarizeChurn,
-} from "../queries";
-import type { ReportPeriod } from "../validators";
-import { TrendChart } from "./trend-chart";
+} from "../../../queries";
+import type { ReportPeriod } from "../../../validators";
+import { TrendChart } from "../../../components/trend-chart";
 
 export async function ChurnTab({ period }: { period: ReportPeriod }) {
   const [months, totals, reasons, planChurn] = await Promise.all([

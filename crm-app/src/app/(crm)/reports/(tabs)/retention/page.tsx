@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import type { PageSearchParams } from "@/types/search-params";
 
-import { RetentionTab } from "../../components/retention-tab";
+import { RetentionTab } from "./components/retention-tab";
 import { reportPeriodSchema } from "../../validators";
 
 export const metadata: Metadata = { title: "Retention · Streaming CRM" };

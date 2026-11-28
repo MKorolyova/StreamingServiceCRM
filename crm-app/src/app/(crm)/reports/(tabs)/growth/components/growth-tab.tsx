@@ -14,10 +14,10 @@ import {
   formatMovementMonth,
   listMonthlyMovement,
   summarizeGrowth,
-} from "../queries";
-import type { ReportPeriod } from "../validators";
+} from "../../../queries";
+import type { ReportPeriod } from "../../../validators";
 import { MovementChart } from "./movement-chart";
-import { TrendChart } from "./trend-chart";
+import { TrendChart } from "../../../components/trend-chart";
 
 function formatSignedCount(value: number): string {
   return value > 0 ? `+${formatCount(value)}` : formatCount(value);

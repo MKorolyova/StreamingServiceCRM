@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import type { PageSearchParams } from "@/types/search-params";
 
-import { ChurnTab } from "../components/churn-tab";
-import { reportPeriodSchema } from "../validators";
+import { reportPeriodSchema } from "../../validators";
+import { ChurnTab } from "./components/churn-tab";
 
 export const metadata: Metadata = { title: "Churn · Streaming CRM" };
 

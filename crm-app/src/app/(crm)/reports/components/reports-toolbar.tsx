@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { REPORT_PERIOD_MONTHS } from "../validators";
 
 const TABS: { label: string; href: string }[] = [
-  { label: "Churn", href: "/reports" },
+  { label: "Churn", href: "/reports/churn" },
   { label: "Retention", href: "/reports/retention" },
   { label: "Growth", href: "/reports/growth" },
 ];

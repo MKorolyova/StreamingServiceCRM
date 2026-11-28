@@ -3,7 +3,7 @@ import { cn } from "cn";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatCount, formatPercent } from "@/lib/format";
 
-import { type CohortRow, formatMonthLong, formatMonthShort } from "../queries";
+import { type CohortRow, formatMonthLong, formatMonthShort } from "../../../queries";
 
 type CohortTableProps = {
   rows: CohortRow[];

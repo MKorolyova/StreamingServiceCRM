@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import type { PageSearchParams } from "@/types/search-params";
 
-import { GrowthTab } from "../../components/growth-tab";
+import { GrowthTab } from "./components/growth-tab";
 import { reportPeriodSchema } from "../../validators";
 
 export const metadata: Metadata = { title: "Growth · Streaming CRM" };

@@ -13,10 +13,10 @@ import {
   listRetentionByFirstPlan,
   rateOf,
   RETENTION_MAX_MONTH_OFFSET,
-} from "../queries";
-import type { ReportPeriod } from "../validators";
+} from "../../../queries";
+import type { ReportPeriod } from "../../../validators";
 import { CohortTable } from "./cohort-table";
-import { TrendChart } from "./trend-chart";
+import { TrendChart } from "../../../components/trend-chart";
 
 const HEADLINE_OFFSETS = [1, 3, 6, 12] as const;
 
