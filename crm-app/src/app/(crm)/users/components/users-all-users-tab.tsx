@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ROLE_LABELS } from "@/constants/constants";
 import { userRoleEnum, userStatusEnum } from "@/db/schema";
 import { formatEnumLabel } from "@/lib/format";
+import type { ListUsersQuery } from "@/types/users";
 
 import { FilterSelect } from "../../../../components/filter-select";
 import { Corners } from "../../../components/landing-primitives";
@@ -15,10 +16,9 @@ import { ListPagination } from "../../../components/list-pagination";
 import { SearchField } from "../../../components/search-field";
 
 import { getUsersTotal, listUsers } from "../queries";
-import type { ListUsersPageQuery } from "../validators";
 import { UsersTable } from "./users-table";
 
-function usersHref(params: Partial<ListUsersPageQuery>): string {
+function usersHref(params: Partial<ListUsersQuery>): string {
   const search = new URLSearchParams();
 
   if (params.page) search.set("page", String(params.page));
@@ -32,7 +32,7 @@ function usersHref(params: Partial<ListUsersPageQuery>): string {
   return `/users?${search}`;
 }
 
-type UsersListTabProps = ListUsersPageQuery & { currentUserId: string; canManage: boolean };
+type UsersListTabProps = ListUsersQuery & { currentUserId: string; canManage: boolean };
 
 export async function UsersListTab({ currentUserId, canManage, ...params }: UsersListTabProps) {
   const [userEntries, usersTotal] = await Promise.all([listUsers(params), getUsersTotal(params)]);

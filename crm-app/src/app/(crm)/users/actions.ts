@@ -12,15 +12,12 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import type { AuthContext } from "@/types/auth";
 import type { UserKey } from "@/types/users";
+import { updateUserAccessSchema } from "@/validators/users";
 
 import { getUserById, type UserListEntry } from "./queries";
-import { updateUserAccessSchema } from "./validators";
 
 // ---------------------------------------------------------------------------
 // Users safe action
-//
-// Not exported on purpose: every export of a "use server" file becomes an
-// action the browser can call, and Next.js only allows async functions there.
 // ---------------------------------------------------------------------------
 
 type UserSafeActionOptions<TSchema extends z.ZodType<UserKey>, TOutput> = {
@@ -36,15 +33,6 @@ type UserSafeActionOptions<TSchema extends z.ZodType<UserKey>, TOutput> = {
   handler: (input: z.output<TSchema>, targetUser: UserListEntry, context: AuthContext) => Promise<TOutput>;
 };
 
-/**
- * Builds a server action that changes one staff user, on top of the shared `createSafeAction`:
- *
- * 1. Everything `createSafeAction` checks: signed in, approved, permission, valid input.
- * 2. Refuses to act on the signed-in admin's own account, unless `allowSelf` is set.
- * 3. Loads the target user, otherwise `NOT_FOUND`, and hands it to `handler`.
- * 4. Logs success with the action, target and actor; logs unexpected failures.
- * 5. Refreshes the users page so the change shows straight away.
- */
 function createUserSafeAction<TSchema extends z.ZodType<UserKey>, TOutput>({
   name,
   schema,

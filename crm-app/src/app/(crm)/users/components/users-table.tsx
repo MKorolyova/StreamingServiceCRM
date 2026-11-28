@@ -1,11 +1,11 @@
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatDate } from "@/lib/format";
+import type { ListUsersQuery } from "@/types/users";
 
 import { SortableHead } from "../../../../components/sortable-head";
 
 import type { UserListEntry } from "../queries";
-import type { ListUsersPageQuery } from "../validators";
 import { UserAccessActions } from "./user-access-actions";
 import { UserRoleBadge } from "./user-role-badge";
 import { UserStatusBadge } from "./user-status-badge";
@@ -26,8 +26,8 @@ type UsersTableProps = {
   currentUserId: string;
   /** Shows the approve, change role and reset buttons. */
   canManage: boolean;
-  sortBy: ListUsersPageQuery["sortBy"];
-  sortDir: ListUsersPageQuery["sortDir"];
+  sortBy: ListUsersQuery["sortBy"];
+  sortDir: ListUsersQuery["sortDir"];
 };
 
 /** Approved users show their role; pending users have none yet, so they show their status instead. */

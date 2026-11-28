@@ -6,11 +6,7 @@ import { ContentSkeleton } from "../../../../components/content-skeleton";
 import { PageHeader } from "../../../components/page-header";
 import { UsersTabs } from "../components/users-tabs";
 
-/**
- * Only admins hold users.view; everyone else gets the forbidden page, not just a hidden link.
- * The check runs inside Suspense so the layout itself never waits on it: the header and tabs
- * render straight away, and no loading.tsx is needed above this layout.
- */
+
 async function RequireUsersAccess({ children }: { children: ReactNode }) {
   const context = await requireAuthContext();
   context.requirePermission("users.view");

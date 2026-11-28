@@ -1,11 +1,8 @@
 import { z } from "zod";
-import { userRoleEnum, userStatusEnum } from "@/db/schema";
-import { 
-  emailSchema, 
-  uuidSchema,
-  paginationSchema,
-} from "./common";
 
+import { userRoleEnum, userStatusEnum } from "@/db/schema";
+
+import { emailSchema, paginationSchema, uuidSchema } from "./common";
 
 export const userKeySchema = z.object({ userId: uuidSchema });
 
@@ -24,6 +21,9 @@ export const updateUserSchema = z.discriminatedUnion("status", [
 ], "Invalid status");
 
 export const paginationUsersSchema = paginationSchema.extend({
-  role: z.enum(userRoleEnum.enumValues, "Invalid role").optional(),
-  status: z.enum(userStatusEnum.enumValues, "Invalid status").optional(),
+  sortBy: z.enum(["name", "role", "created", "updated"]).default("name").catch("name"),
+  role: z.enum(userRoleEnum.enumValues).optional().catch(undefined),
+  status: z.enum(userStatusEnum.enumValues).optional().catch(undefined),
 });
+
+export const updateUserAccessSchema = z.intersection(userKeySchema, updateUserSchema);
