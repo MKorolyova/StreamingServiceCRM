@@ -6,7 +6,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { FilterSelect } from "@/components/filter-select";
 import { Button } from "@/components/ui/button";
 
-import { REPORT_PERIOD_MONTHS } from "../validators";
+import { REPORT_PERIOD_MONTHS } from "@/validators/reports";
 
 const TABS: { label: string; href: string }[] = [
   { label: "Churn", href: "/reports/churn" },

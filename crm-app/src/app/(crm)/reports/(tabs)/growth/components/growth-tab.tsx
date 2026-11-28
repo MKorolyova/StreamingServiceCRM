@@ -15,7 +15,7 @@ import {
   listMonthlyMovement,
   summarizeGrowth,
 } from "../../../queries";
-import type { ReportPeriod } from "../../../validators";
+import type { ReportPeriod } from "@/types/reports";
 import { MovementChart } from "./movement-chart";
 import { TrendChart } from "../../../components/trend-chart";
 

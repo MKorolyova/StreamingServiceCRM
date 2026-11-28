@@ -19,7 +19,7 @@ import {
   rateOf,
   summarizeChurn,
 } from "../../../queries";
-import type { ReportPeriod } from "../../../validators";
+import type { ReportPeriod } from "@/types/reports";
 import { TrendChart } from "../../../components/trend-chart";
 
 export async function ChurnTab({ period }: { period: ReportPeriod }) {

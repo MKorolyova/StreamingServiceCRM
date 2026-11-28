@@ -10,5 +10,3 @@ export const reportPeriodSchema = z.object({
     .optional()
     .catch(undefined),
 });
-
-export type ReportPeriod = z.infer<typeof reportPeriodSchema>;

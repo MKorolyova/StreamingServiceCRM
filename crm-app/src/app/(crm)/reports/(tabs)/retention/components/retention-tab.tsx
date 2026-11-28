@@ -14,7 +14,7 @@ import {
   rateOf,
   RETENTION_MAX_MONTH_OFFSET,
 } from "../../../queries";
-import type { ReportPeriod } from "../../../validators";
+import type { ReportPeriod } from "@/types/reports";
 import { CohortTable } from "./cohort-table";
 import { TrendChart } from "../../../components/trend-chart";
 

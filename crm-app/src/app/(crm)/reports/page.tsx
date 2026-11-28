@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 
 import type { PageSearchParams } from "@/types/search-params";
 
-import { reportPeriodSchema } from "./validators";
+import { reportPeriodSchema } from "@/validators/reports";
 
 /** Churn is the first report tab. Keep the chosen period when landing on /reports. */
 export default async function ReportsPage({ searchParams }: { searchParams: PageSearchParams }) {
