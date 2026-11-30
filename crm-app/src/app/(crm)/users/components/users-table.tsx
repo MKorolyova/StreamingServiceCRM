@@ -10,11 +10,7 @@ import { UserAccessActions } from "./user-access-actions";
 import { UserRoleBadge } from "./user-role-badge";
 import { UserStatusBadge } from "./user-status-badge";
 
-/**
- * Columns: 1 User, 2 Role, 3 Joined, 4 Last changed, 5 Access.
- * Lower-priority columns drop out as the page narrows, so the table fits without scrolling.
- * Done on the table because the shared SortableHead takes no className.
- */
+
 const RESPONSIVE_COLUMNS = [
   "[&_tr>:nth-child(2)]:hidden sm:[&_tr>:nth-child(2)]:table-cell",
   "[&_tr>:nth-child(3)]:hidden xl:[&_tr>:nth-child(3)]:table-cell",
@@ -24,13 +20,11 @@ const RESPONSIVE_COLUMNS = [
 type UsersTableProps = {
   userEntries: UserListEntry[];
   currentUserId: string;
-  /** Shows the approve, change role and reset buttons. */
   canManage: boolean;
   sortBy: ListUsersQuery["sortBy"];
   sortDir: ListUsersQuery["sortDir"];
 };
 
-/** Approved users show their role; pending users have none yet, so they show their status instead. */
 function UserAccessBadge({ user }: { user: UserListEntry }) {
   return user.role ? <UserRoleBadge role={user.role} /> : <UserStatusBadge status={user.status} />;
 }
@@ -56,7 +50,6 @@ export function UsersTable({ userEntries, currentUserId, canManage, sortBy, sort
         <TableBody>
           {userEntries.map((user) => (
             <TableRow key={user.userId} className="border-dashed">
-              {/* w-full + max-w-0 lets this column take the spare width and truncate instead of widening the table. */}
               <TableCell className="w-full max-w-0 px-3 py-3">
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="truncate font-medium">{user.name}</span>
@@ -72,7 +65,6 @@ export function UsersTable({ userEntries, currentUserId, canManage, sortBy, sort
                 <p className="truncate text-xs text-muted-foreground" title={user.email}>
                   {user.email}
                 </p>
-                {/* The Role column is hidden on phones, so the badge moves under the email. */}
                 <div className="mt-1.5 sm:hidden">
                   <UserAccessBadge user={user} />
                 </div>
